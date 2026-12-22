@@ -9,18 +9,38 @@ def listar_gastos(gastos):
             print(f"{numero} - {gasto['data']} | {gasto['descricao']} | {gasto['categoria']} | R${gasto['valor']:.2f}")
             numero = numero + 1
 
+def adicionar_gasto(gastos):
+    descricao = input("Descrição: ")
+    valor = float(input("Valor: "))
+    categoria = input("Categoria: ")
+    data = input("Data: ")
+
+    gasto = {"descricao": descricao, "valor": valor, "categoria": categoria, "data": data}
+    gastos.append(gasto)
+    print("Gasto adicionado!")
+
+def calcular_total(gastos):
+    total = 0
+    for gasto in gastos:
+        total = total + gasto["valor"]
+    return total
+
 while True:
     print('=== CONTROLE DE GASTOS ===')
     print('1 - Adicionar')
     print('2 - Listar')
+    print('3 - Total Geral')
     print('0 - Sair')
 
     opcao = input('Selecione uma opção: ')
 
     if opcao == '1':
-        print('Em construção...')
+        adicionar_gasto(gastos)
     elif opcao == '2':
         listar_gastos(gastos)
+    elif opcao == '3':
+        total_geral = calcular_total(gastos)
+        print(f'Total gasto: R${total_geral:.2f}')
     elif opcao == '0':
         print('Até logo! :)')
         break
