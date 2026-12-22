@@ -25,11 +25,19 @@ def calcular_total(gastos):
         total = total + gasto["valor"]
     return total
 
+def maior_gasto(gastos):
+    campeao = gastos[0]
+    for gasto in gastos:
+        if gasto["valor"] > campeao["valor"] :
+            campeao = gasto
+    return campeao
+
 while True:
     print('=== CONTROLE DE GASTOS ===')
     print('1 - Adicionar')
     print('2 - Listar')
     print('3 - Total Geral')
+    print('4 - Maior Gasto')
     print('0 - Sair')
 
     opcao = input('Selecione uma opção: ')
@@ -41,6 +49,12 @@ while True:
     elif opcao == '3':
         total_geral = calcular_total(gastos)
         print(f'Total gasto: R${total_geral:.2f}')
+    elif opcao == '4':
+        if len(gastos) == 0:
+            print('Nenhum gasto cadastrado.')
+        else:
+            maior = maior_gasto(gastos)
+            print(f"Maior gasto: {maior['descricao']} | R${maior['valor']:.2f}")
     elif opcao == '0':
         print('Até logo! :)')
         break
